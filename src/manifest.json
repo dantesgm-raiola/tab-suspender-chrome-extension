@@ -81,6 +81,9 @@
         "default": "Alt+W"
       },
       "description": "Whitelist current site"
+    },
+    "toggle_focus": {
+      "description": "Toggle Focus Mode (tab limit)"
     }
   }
 }

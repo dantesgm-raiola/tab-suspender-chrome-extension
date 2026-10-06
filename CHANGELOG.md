@@ -4,6 +4,22 @@ All notable changes to Tab Suspender will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Focus Mode** — enforce a hard limit on how many tabs stay open at once. When the
+  limit is exceeded, the tab that has been open the longest is evicted first (FIFO):
+  - Configurable limit of 1–20 tabs
+  - Eviction by suspension (recoverable) or by closing, with a "Reopen" button on the
+    notification to bring a closed batch back
+  - Limit applies per window or across all windows
+  - Pinned, audio-playing, whitelisted and currently active tabs always keep their slot
+  - Toggle from the popup, the right-click menu, or a keyboard shortcut you assign at
+    `chrome://extensions/shortcuts`
+  - Badge shows `open/limit` while Focus Mode is on
+  - Focus sessions feed the Focus Mode panel on the statistics dashboard
+
 ## [1.0.0] - 2024-12-01
 
 ### Added

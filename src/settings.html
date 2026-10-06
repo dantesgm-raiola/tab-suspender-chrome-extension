@@ -85,6 +85,83 @@
                         </div>
                     </section>
 
+                    <!-- Focus Mode -->
+                    <section class="settings-section">
+                        <h2 class="section-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            Focus Mode
+                        </h2>
+                        <p class="section-desc">Keep only a fixed number of tabs open at a time. When you open one too
+                            many, the tab that has been open the longest is retired first (FIFO).</p>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="focusMode">Enable Focus Mode</label>
+                                <p class="setting-desc">Enforce a hard tab limit while you work</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle">
+                                    <input type="checkbox" id="focusMode">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="focusMaxTabs">Maximum open tabs</label>
+                                <p class="setting-desc">Pinned, playing, whitelisted and active tabs keep their slot</p>
+                            </div>
+                            <div class="setting-control">
+                                <input type="range" id="focusMaxTabs" min="1" max="20" value="5">
+                                <span class="range-value" id="focusMaxTabsValue">5 tabs</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="focusAction">When the limit is reached</label>
+                                <p class="setting-desc">What happens to the oldest tab</p>
+                            </div>
+                            <div class="setting-control">
+                                <select id="focusAction" class="select-input">
+                                    <option value="suspend">Suspend it (recoverable)</option>
+                                    <option value="close">Close it (permanent)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="focusScope">Count tabs</label>
+                                <p class="setting-desc">Apply the limit per window or across every window</p>
+                            </div>
+                            <div class="setting-control">
+                                <select id="focusScope" class="select-input">
+                                    <option value="window">Per window</option>
+                                    <option value="global">Across all windows</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label for="focusNotify">Notify on eviction</label>
+                                <p class="setting-desc">Show a notification when Focus Mode retires a tab</p>
+                            </div>
+                            <div class="setting-control">
+                                <label class="toggle">
+                                    <input type="checkbox" id="focusNotify" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
                     <!-- Protection Settings -->
                     <section class="settings-section">
                         <h2 class="section-title">

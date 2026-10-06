@@ -26,6 +26,77 @@ When system RAM usage exceeds this threshold, Tab Suspender becomes more aggress
 - **80%:** Default. Balanced threshold that triggers only when memory is meaningfully constrained.
 - **90%+:** Only suspend under severe memory pressure. Best for systems with 16+ GB RAM.
 
+## Focus Mode
+
+**Setting:** Toggle (on/off)
+**Default:** Off
+
+Focus Mode enforces a hard ceiling on how many tabs can be open at the same time. It is a
+different idea from the suspension timeout: the timeout reacts to *time*, Focus Mode reacts
+to *count*. Open one tab too many and the oldest one is retired immediately — first in,
+first out — so the tab strip cannot quietly grow all afternoon.
+
+Toggle it from the popup, from the right-click menu ("Focus Mode (tab limit)"), or with a
+keyboard shortcut you assign at `chrome://extensions/shortcuts`. While it is on, the
+extension badge shows `open/limit` instead of the suspended-tab count.
+
+### Maximum Open Tabs
+
+**Setting:** Slider from 1 to 20
+**Default:** 5
+
+How many tabs may occupy a slot at once. Suspended tabs, `chrome://` pages and the new tab
+page do not count, so you always have somewhere to type a URL.
+
+**Recommendations:**
+- **3-5 tabs:** Deep work. Forces you to finish or bookmark before opening something new.
+- **8-12 tabs:** A single project's worth of context without an unbounded tail.
+- **15-20 tabs:** A soft guardrail rather than a discipline.
+
+### When the Limit Is Reached
+
+**Setting:** Suspend it (recoverable) / Close it (permanent)
+**Default:** Suspend it
+
+- **Suspend it** replaces the oldest tab with the suspended page. Nothing is lost — the tab
+  stays in the tab strip and one click brings it back.
+- **Close it** removes the tab outright. Every batch Focus Mode closes is remembered, and
+  the notification it produces carries a **Reopen** button that restores the whole batch.
+  Chrome's own "Recently closed" history also still applies.
+
+Restoring or reopening a tab puts it at the *back* of the queue, so it is not immediately
+evicted again.
+
+### Count Tabs
+
+**Setting:** Per window / Across all windows
+**Default:** Per window
+
+**Per window** gives each window its own budget, which suits people who use one window per
+project. **Across all windows** applies a single budget to the whole browser, which is the
+stricter option — opening a new window no longer buys you more slots.
+
+### Notify on Eviction
+
+**Setting:** Toggle (on/off)
+**Default:** On
+
+Shows a notification naming the tab Focus Mode retired. Worth leaving on when evicting by
+closing, since that notification is where the **Reopen** button lives.
+
+### What Focus Mode Never Evicts
+
+Focus Mode respects the same protections as automatic suspension, plus the active tab:
+
+- The tab you are currently viewing
+- Pinned tabs (while "Never suspend pinned tabs" is on)
+- Tabs playing audio (while "Never suspend tabs playing audio" is on)
+- Whitelisted domains
+
+Protected tabs still occupy a slot — they simply cannot be the one that gets retired. If
+your limit is 3 and all three tabs are whitelisted, Focus Mode has nothing it may evict and
+leaves the extra tabs alone.
+
 ## Auto-Restore on Focus
 
 **Setting:** Toggle (on/off)

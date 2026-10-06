@@ -256,6 +256,31 @@ input[type="range"]::-webkit-slider-thumb:hover {
     font-weight: 600;
 }
 
+/* Select */
+.select-input {
+    min-width: 190px;
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.select-input:hover {
+    border-color: var(--accent-primary);
+}
+
+.select-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(124, 59, 237, 0.15);
+}
+
 /* Toggle Switch */
 .toggle {
     position: relative;

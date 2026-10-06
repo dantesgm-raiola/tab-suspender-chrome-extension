@@ -66,6 +66,19 @@
       </button>
     </div>
 
+    <!-- Focus mode -->
+    <div class="focus-bar" id="focusBar">
+      <button class="focus-toggle" id="focusToggleBtn" aria-pressed="false" title="Keep only a fixed number of tabs open (oldest closes first)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span class="focus-label">Focus Mode</span>
+        <span class="focus-state" id="focusState">Off</span>
+      </button>
+      <span class="focus-count" id="focusCount" title="Open tabs / limit">—</span>
+    </div>
+
     <!-- Tab list -->
     <div class="tabs-container">
       <div class="tabs-header">

@@ -26,6 +26,7 @@ Unlike closed-source alternatives, every line of code is right here for you to i
 - **Unsaved Form Protection** — Detects tabs with unsaved form data and keeps them active so you never lose work in progress
 - **Pinned Tab Protection** — Pinned tabs are never suspended by default, keeping your most important tabs always ready
 - **Active Tab Protection** — The tab you're currently viewing is never suspended
+- **Focus Mode** — Cap how many tabs can be open at once (1–20). Open one too many and the tab that has been open the longest is retired first, FIFO style, so a research rabbit hole can never turn into 60 tabs. Choose whether the evicted tab is suspended (recoverable) or closed (with a one-click "Reopen" in the notification), and whether the limit applies per window or across every window
 - **Suspend & Restore All** — One-click buttons to suspend all inactive tabs at once or restore all suspended tabs simultaneously
 - **Memory Savings Dashboard** — Track how much memory you've saved today and over time with a detailed statistics dashboard and historical charts
 - **Tab Search & Filtering** — Quickly find any tab by title or URL, and filter by status (active, idle, suspended)
@@ -34,6 +35,7 @@ Unlike closed-source alternatives, every line of code is right here for you to i
   - `Alt+Shift+S` — Suspend all other tabs
   - `Alt+R` — Restore all tabs
   - `Alt+W` — Whitelist current site
+  - Focus Mode toggle — assign your own key at `chrome://extensions/shortcuts`
 - **Context Menu Integration** — Right-click any page to suspend, restore, or whitelist directly from the context menu
 - **Memory Pressure Threshold** — Configure automatic suspension when system RAM usage exceeds a threshold
 - **Settings Import/Export** — Back up and restore your configuration across devices with JSON import/export

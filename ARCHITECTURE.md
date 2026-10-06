@@ -43,6 +43,25 @@
 3. **Suspension**: The tab's URL is replaced with a lightweight placeholder page that displays the original title and favicon while freeing memory.
 4. **Restoration**: Clicking the suspended tab or using the popup triggers navigation back to the original URL.
 
+### Focus Mode (FIFO tab limit)
+
+Focus Mode is count-driven rather than time-driven, so it runs on its own path through the
+service worker:
+
+1. **Queue bookkeeping**: `tabOpenSequence` maps a tab id to a monotonically increasing
+   sequence number. A tab joins the back of the queue when it is created, restored from the
+   suspended page, or reopened. After a service worker restart the queue is rebuilt by
+   sorting tab ids, which Chrome hands out in creation order.
+2. **Trigger**: `chrome.tabs.onCreated`, `onUpdated` and `onActivated` schedule a debounced
+   enforcement pass (250 ms) so a burst of tabs produces a single pass.
+3. **Enforcement**: tabs are grouped by scope (window or global), and anything above the
+   limit is evicted from the front of the queue. Pinned, audible, whitelisted and active
+   tabs hold their slot but are never chosen for eviction.
+4. **Eviction**: either suspension (reusing the normal suspend path) or closing. Closed
+   batches are written to `chrome.storage.local` under `focusClosedBatches` so the
+   notification's "Reopen" button can restore them; enforcement pauses for ten seconds
+   after a reopen.
+
 ## Chrome Extension APIs Used
 
 | API | Purpose |

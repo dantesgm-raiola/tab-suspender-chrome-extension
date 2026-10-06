@@ -15,6 +15,9 @@ const whitelistBtn = document.getElementById('whitelistBtn');
 const settingsBtn = document.getElementById('settingsBtn');
 const filterSelect = document.getElementById('filterSelect');
 const searchInput = document.getElementById('searchInput');
+const focusToggleBtn = document.getElementById('focusToggleBtn');
+const focusState = document.getElementById('focusState');
+const focusCount = document.getElementById('focusCount');
 
 let currentFilter = 'all';
 let currentSearch = '';
@@ -24,6 +27,7 @@ let tabsData = [];
 document.addEventListener('DOMContentLoaded', async () => {
     console.log('Popup loaded');
     await loadStats();
+    await loadFocusState();
     await loadTabs();
     setupEventListeners();
 });
@@ -34,6 +38,7 @@ function setupEventListeners() {
     restoreAllBtn.addEventListener('click', handleRestoreAll);
     whitelistBtn.addEventListener('click', handleWhitelist);
     settingsBtn.addEventListener('click', handleSettings);
+    focusToggleBtn.addEventListener('click', handleFocusToggle);
     filterSelect.addEventListener('change', handleFilterChange);
     searchInput.addEventListener('input', handleSearch);
 }
@@ -250,6 +255,7 @@ function createTabItem(tab) {
         setTimeout(() => {
             loadStats();
             loadTabs();
+            loadFocusState();
         }, 300);
     });
 
@@ -297,6 +303,59 @@ async function restoreTabDirect(tabId, currentUrl) {
     }
 }
 
+// Load Focus Mode state
+async function loadFocusState() {
+    try {
+        const state = await chrome.runtime.sendMessage({ type: 'GET_FOCUS_STATE' });
+        if (state && !state.error) {
+            updateFocusDisplay(state);
+        }
+    } catch (error) {
+        console.error('Error loading focus state:', error);
+    }
+}
+
+// Update Focus Mode Display
+function updateFocusDisplay(state) {
+    const enabled = state.enabled === true;
+
+    focusToggleBtn.setAttribute('aria-pressed', String(enabled));
+    focusState.textContent = enabled ? 'On' : 'Off';
+    focusCount.textContent = enabled ? `${state.count}/${state.limit}` : '—';
+
+    focusCount.classList.toggle('active', enabled && state.count < state.limit);
+    focusCount.classList.toggle('full', enabled && state.count >= state.limit);
+
+    const scope = state.scope === 'global' ? 'across all windows' : 'per window';
+    const action = state.action === 'close' ? 'closing' : 'suspending';
+    focusToggleBtn.title = `Keep ${state.limit} tabs open ${scope}, ${action} the oldest first`;
+}
+
+// Handle Focus Mode Toggle
+async function handleFocusToggle() {
+    const enabled = focusToggleBtn.getAttribute('aria-pressed') !== 'true';
+
+    focusToggleBtn.disabled = true;
+
+    try {
+        const state = await chrome.runtime.sendMessage({ type: 'SET_FOCUS_MODE', enabled });
+        if (state && !state.error) {
+            updateFocusDisplay(state);
+        }
+
+        // Enabling the limit may have just evicted tabs.
+        setTimeout(() => {
+            loadStats();
+            loadTabs();
+            loadFocusState();
+        }, 400);
+    } catch (error) {
+        console.error('Error toggling focus mode:', error);
+    } finally {
+        focusToggleBtn.disabled = false;
+    }
+}
+
 // Handle Suspend All
 async function handleSuspendAll() {
     suspendAllBtn.disabled = true;
@@ -313,6 +372,7 @@ async function handleSuspendAll() {
         setTimeout(() => {
             loadStats();
             loadTabs();
+            loadFocusState();
             suspendAllBtn.disabled = false;
             suspendAllBtn.innerHTML = `
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -344,6 +404,7 @@ async function handleRestoreAll() {
         setTimeout(() => {
             loadStats();
             loadTabs();
+            loadFocusState();
             restoreAllBtn.disabled = false;
             restoreAllBtn.innerHTML = `
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

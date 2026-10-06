@@ -12,6 +12,12 @@ const neverAudio = document.getElementById('neverAudio');
 const neverForms = document.getElementById('neverForms');
 const neverPinned = document.getElementById('neverPinned');
 const neverActive = document.getElementById('neverActive');
+const focusMode = document.getElementById('focusMode');
+const focusMaxTabs = document.getElementById('focusMaxTabs');
+const focusMaxTabsValue = document.getElementById('focusMaxTabsValue');
+const focusAction = document.getElementById('focusAction');
+const focusScope = document.getElementById('focusScope');
+const focusNotify = document.getElementById('focusNotify');
 const newDomainInput = document.getElementById('newDomain');
 const addDomainBtn = document.getElementById('addDomainBtn');
 const whitelistList = document.getElementById('whitelistList');
@@ -60,6 +66,14 @@ function updateUI() {
     neverForms.checked = settings.neverSuspendUnsavedForms !== false;
     neverPinned.checked = settings.suspendPinnedTabs === false;
     neverActive.checked = settings.neverSuspendActiveTab !== false;
+
+    // Focus mode
+    focusMode.checked = settings.focusMode === true;
+    focusMaxTabs.value = settings.focusModeMaxTabs || 5;
+    focusAction.value = settings.focusModeAction || 'suspend';
+    focusScope.value = settings.focusModeScope || 'window';
+    focusNotify.checked = settings.focusModeNotify !== false;
+    updateFocusDisplay();
 
     // Whitelist
     renderWhitelist();
@@ -111,8 +125,34 @@ function setupEventListeners() {
     });
 
     // Toggle switches
-    [autoRestore, neverAudio, neverForms, neverPinned, neverActive].forEach(toggle => {
+    [autoRestore, neverAudio, neverForms, neverPinned, neverActive, focusMode, focusNotify].forEach(toggle => {
         toggle.addEventListener('change', debouncedSave);
+    });
+
+    // Focus mode
+    focusMaxTabs.addEventListener('input', () => {
+        updateFocusDisplay();
+        debouncedSave();
+    });
+
+    focusScope.addEventListener('change', debouncedSave);
+
+    focusAction.addEventListener('change', () => {
+        if (focusAction.value === 'close') {
+            const confirmed = confirm(
+                'Focus Mode will CLOSE the oldest tab once the limit is reached.\n\n' +
+                'Closed tabs are gone for good (only Chrome\'s "Recently closed" list can bring them back). ' +
+                'Continue?'
+            );
+
+            if (!confirmed) {
+                focusAction.value = settings.focusModeAction || 'suspend';
+                return;
+            }
+        }
+
+        updateFocusDisplay();
+        debouncedSave();
     });
 
     // Add domain
@@ -144,6 +184,12 @@ function updateTimeoutDisplay() {
     }
 }
 
+// Update focus mode display
+function updateFocusDisplay() {
+    const value = parseInt(focusMaxTabs.value);
+    focusMaxTabsValue.textContent = value === 1 ? '1 tab' : `${value} tabs`;
+}
+
 // Update memory display
 function updateMemoryDisplay() {
     memoryValue.textContent = `${memorySlider.value}%`;
@@ -167,6 +213,11 @@ async function saveSettings() {
             neverSuspendUnsavedForms: neverForms.checked,
             suspendPinnedTabs: !neverPinned.checked,
             neverSuspendActiveTab: neverActive.checked,
+            focusMode: focusMode.checked,
+            focusModeMaxTabs: parseInt(focusMaxTabs.value),
+            focusModeAction: focusAction.value,
+            focusModeScope: focusScope.value,
+            focusModeNotify: focusNotify.checked,
             whitelistedDomains: settings.whitelistedDomains || []
         };
 
