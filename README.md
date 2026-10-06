@@ -60,6 +60,36 @@ Unlike closed-source alternatives, every line of code is right here for you to i
 3. Enable **Developer mode** in the top right
 4. Click **Load unpacked** and select the `src/` directory
 
+### Build a Package
+
+The extension is plain JavaScript with no bundler, so building means validating the sources
+and packaging `src/`:
+
+```bash
+make            # list every target
+make all        # validate, then build the zip and the signed .crx
+make zip        # zip only
+make check      # validate the manifest and parse every source file
+make smoke      # load the build in headless Chromium and fail on manifest errors
+make load       # open a throwaway browser profile with the extension loaded
+make install    # print the steps to install the build in your own browser
+make clean      # remove artifacts, keeping the signing key
+```
+
+`./scripts/build.sh` still works and simply calls `make`.
+
+Artifacts land in `dist/` (gitignored):
+
+| File | Use |
+|------|-----|
+| `tab-suspender-<version>.zip` | Chrome Web Store upload, or unzip and **Load unpacked** |
+| `tab-suspender-<version>.crx` | Signed package for enterprise policy deployment |
+| `tab-suspender.pem` | Signing key — keeps the extension ID stable. Keep it private, never commit it |
+
+Chrome and Chromium refuse `.crx` files dragged into `chrome://extensions/` from outside the
+Web Store, so for local use install the unpacked build; the `.crx` is for store or
+policy-based distribution.
+
 ## 🔒 Privacy & Security
 
 Tab Suspender is committed to your privacy:
