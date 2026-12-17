@@ -93,9 +93,10 @@ Focus Mode respects the same protections as automatic suspension, plus the activ
 - Tabs playing audio (while "Never suspend tabs playing audio" is on)
 - Whitelisted domains
 
-Protected tabs still occupy a slot — they simply cannot be the one that gets retired. If
-your limit is 3 and all three tabs are whitelisted, Focus Mode has nothing it may evict and
-leaves the extra tabs alone.
+Pinned, audio-playing and whitelisted tabs are excluded entirely: they do not occupy a slot,
+so they never crowd out your regular tabs. With a limit of 3 and two whitelisted tabs open,
+you still get three regular tabs. The active tab does count toward the limit — it just can
+never be the one that gets retired.
 
 ## Auto-Restore on Focus
 

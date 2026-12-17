@@ -19,22 +19,48 @@ const tabUrl = document.getElementById('tabUrl');
 const memorySaved = document.getElementById('memorySaved');
 const timeSuspended = document.getElementById('timeSuspended');
 
+/**
+ * Chrome's own favicon cache for the original page (needs the "favicon"
+ * permission). Works offline and when the tab was suspended before its
+ * icon had loaded.
+ */
+function cachedFavicon(pageUrl, size = 32) {
+    if (!pageUrl || !chrome.runtime?.getURL) return '';
+    const u = new URL(chrome.runtime.getURL('/_favicon/'));
+    u.searchParams.set('pageUrl', pageUrl);
+    u.searchParams.set('size', String(size));
+    return u.toString();
+}
+
+function applyFavicon(src) {
+    pageFavicon.href = src;
+    faviconImg.src = src;
+    faviconImg.style.display = 'block';
+}
+
+function setFavicon() {
+    const cached = cachedFavicon(originalUrl);
+    // Prefer the icon captured at suspend time; fall back to Chrome's cache
+    // if it is missing or can no longer be loaded (offline, expired, chrome://).
+    const candidates = [favicon, cached].filter(src => src && /^(https?:|data:|chrome-extension:)/.test(src));
+    const tryNext = () => {
+        const src = candidates.shift();
+        if (!src) { faviconImg.style.display = 'none'; return; }
+        const probe = new Image();
+        probe.onload = () => applyFavicon(src);
+        probe.onerror = tryNext;
+        probe.src = src;
+    };
+    tryNext();
+}
+
 // Initialize page
 function init() {
     // Set page title
     pageTitle.textContent = `${title} (Suspended)`;
 
-    // Set favicon
-    if (favicon) {
-        pageFavicon.href = favicon;
-        faviconImg.src = favicon;
-        faviconImg.style.display = 'block';
-        faviconImg.onerror = function () {
-            this.style.display = 'none';
-        };
-    } else {
-        faviconImg.style.display = 'none';
-    }
+    // Set favicon: keep the original site's icon on the tab.
+    setFavicon();
 
     // Set tab info
     tabTitle.textContent = title;

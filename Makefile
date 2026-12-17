@@ -17,6 +17,8 @@ STAGE   := $(DIST_DIR)/$(NAME)
 ZIP     := $(DIST_DIR)/$(NAME).zip
 CRX     := $(DIST_DIR)/$(NAME).crx
 KEY     := $(DIST_DIR)/tab-suspender.pem
+# Fixed path to "Load unpacked" from once; every build refreshes it in place.
+UNPACKED := $(DIST_DIR)/unpacked
 
 SOURCES    := $(shell find $(SRC_DIR) -type f ! -name '.*' 2>/dev/null)
 JS_SOURCES := $(wildcard $(SRC_DIR)/*.js)
@@ -24,7 +26,7 @@ JS_SOURCES := $(wildcard $(SRC_DIR)/*.js)
 # First Chromium-family browser on PATH, used for packing and loading.
 BROWSER := $(firstword $(foreach b,chromium chromium-browser google-chrome google-chrome-stable brave-browser,$(shell command -v $(b) 2>/dev/null)))
 
-.PHONY: all help build zip crx check smoke load install clean distclean version
+.PHONY: all help build zip crx unpacked check smoke load install clean distclean version
 
 ## ---------------------------------------------------------------- meta
 
@@ -41,13 +43,18 @@ version: ## Print the version from the manifest
 
 ## ---------------------------------------------------------------- build
 
-all: check zip crx ## Validate, then build the zip and the crx
+all: check unpacked zip crx ## Validate, then build dist/unpacked, the zip and the crx
 
 build: all
 
 zip: check $(ZIP) ## Build the installable zip
 
 crx: check $(CRX) ## Build the signed crx (needs Chromium or Chrome)
+
+unpacked: check $(STAGE) ## Refresh dist/unpacked (load it once, then just reload)
+	@mkdir -p $(UNPACKED)
+	@rsync -a --delete $(STAGE)/ $(UNPACKED)/
+	@echo "  unpacked $(UNPACKED) (v$(VERSION)) - reload the extension in chrome://extensions"
 
 $(DIST_DIR):
 	@mkdir -p $@
@@ -120,11 +127,11 @@ load: $(STAGE) ## Open a throwaway browser profile with the extension loaded
 		--load-extension="$(abspath $(STAGE))" >/dev/null 2>&1 || true; \
 	 rm -rf "$$tmp"
 
-install: $(STAGE) ## Print steps to install the build in your own browser
+install: unpacked ## Print steps to install the build in your own browser
 	@echo "  To install $(NAME):"
 	@echo "    1. Open chrome://extensions/"
 	@echo "    2. Enable Developer mode"
-	@echo "    3. Load unpacked -> $(abspath $(STAGE))"
+	@echo "    3. Load unpacked -> $(abspath $(UNPACKED))"
 	@echo
 	@echo "  Chrome rejects .crx files dragged in from outside the Web Store,"
 	@echo "  so the unpacked build above is the one to use locally."
@@ -132,7 +139,7 @@ install: $(STAGE) ## Print steps to install the build in your own browser
 ## ---------------------------------------------------------------- cleanup
 
 clean: ## Remove build artifacts, keeping the signing key
-	@rm -rf $(DIST_DIR)/tab-suspender-[0-9]*
+	@rm -rf $(DIST_DIR)/tab-suspender-[0-9]* $(UNPACKED)
 	@if [ -f $(KEY) ]; then echo "  cleaned $(DIST_DIR)/ (kept $(KEY))"; \
 		else echo "  cleaned $(DIST_DIR)/"; fi
 

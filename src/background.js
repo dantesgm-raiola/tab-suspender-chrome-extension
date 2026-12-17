@@ -546,21 +546,24 @@ function getFocusLimit() {
     return Number.isFinite(limit) && limit > 0 ? limit : 1;
 }
 
-/** Tabs that occupy a slot: real, loaded, unsuspended pages. */
+/**
+ * Tabs that occupy a slot: real, loaded, unsuspended pages that Focus Mode
+ * could evict. Excluded tabs (pinned, playing audio, whitelisted) can never be
+ * evicted, so they don't count either - otherwise they would fill the window
+ * and force out every regular tab the moment you switch away from it.
+ */
 function countsTowardFocusLimit(tab) {
     if (isInternalPage(tab.url)) return false;
     if (isSuspendedPage(tab.url)) return false;
     if (!config.suspendPinnedTabs && tab.pinned) return false;
+    if (config.neverSuspendAudio && tab.audible) return false;
+    if (isWhitelisted(tab.url)) return false;
     return true;
 }
 
 /** Tabs that occupy a slot but may never be evicted to free one. */
 function isFocusExempt(tab) {
-    if (tab.active) return true; // never evict what the user is looking at
-    if (!config.suspendPinnedTabs && tab.pinned) return true;
-    if (config.neverSuspendAudio && tab.audible) return true;
-    if (isWhitelisted(tab.url)) return true;
-    return false;
+    return tab.active === true; // never evict what the user is looking at
 }
 
 function scheduleFocusEnforcement(delay = 250) {
