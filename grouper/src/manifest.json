@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Domain Tab Grouper",
+  "version": "1.6.4",
+  "description": "Instantly groups tabs by domain (*.x.x), puts raw IP tabs in their own group, nests groups under parent folders, merges windows, and understands Tab Suspender's suspended tabs.",
+  "permissions": [
+    "tabs",
+    "favicon",
+    "tabGroups",
+    "storage",
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Domain Tab Grouper",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "regroup_window": {
+      "suggested_key": {
+        "default": "Alt+G"
+      },
+      "description": "Regroup all tabs and merge windows"
+    }
+  }
+}

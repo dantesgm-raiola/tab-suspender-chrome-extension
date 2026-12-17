@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Folder</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="icon" href="icons/icon16.png">
+</head>
+<body class="folder">
+<header><span class="dot" id="dot"></span><h1 id="name">Folder</h1></header>
+<p class="hint" id="path"></p>
+<div class="row">
+  <button id="collapse">Collapse all</button>
+  <button id="expand">Expand all</button>
+  <button id="options">Settings…</button>
+</div>
+<ul id="children"></ul>
+<p class="hint">This tab is the header of a parent group. Collapsing its group chip folds every subgroup into it, so they disappear from the tab bar; expanding it brings them back.</p>
+<script src="folder.js"></script>
+</body>
+</html>

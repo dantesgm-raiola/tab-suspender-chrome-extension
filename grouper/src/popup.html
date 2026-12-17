@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Domain Tab Grouper</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+<header><img src="icons/icon48.png" alt=""><h1>Domain Tab Grouper</h1><span id="version" class="hint"></span></header>
+
+<section>
+  <h2>Recent tabs</h2>
+  <ul id="recent" class="recent"><li class="hint">–</li></ul>
+</section>
+
+<section>
+  <h2>This tab</h2>
+  <div id="domain" class="domain">–</div>
+  <label for="parent">Supergroup</label>
+  <div class="row">
+    <select id="parent"></select>
+  </div>
+  <div class="row" id="newRow" hidden>
+    <input type="text" id="newPath" placeholder="Work/Infra">
+    <button id="newOk">Add</button>
+  </div>
+</section>
+
+<section>
+  <h2>Behaviour</h2>
+  <label class="check"><input type="checkbox" id="enabled"> Group tabs automatically</label>
+  <label class="check"><input type="checkbox" id="mergeWindows"> Merge all windows into one</label>
+  <label class="check"><input type="checkbox" id="accordion"> Accordion: only the current tab's group stays open</label>
+  <label class="check"><input type="checkbox" id="linkTabs"> Link tabs stay open; closing a tab returns to the one it was opened from</label>
+  <div class="row">
+    <label for="nesting">Nesting</label>
+    <select id="nesting">
+      <option value="headers">Folder headers</option>
+      <option value="titles">Path in titles</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="minTabs">Tabs per new group</label>
+    <input type="number" id="minTabs" min="1" max="20">
+  </div>
+</section>
+
+<section>
+  <h2>Hand-made groups backup</h2>
+  <div class="row">
+    <select id="backup"></select>
+    <button id="restore">Restore</button>
+  </div>
+  <p class="hint">Snapshots of your own groups, taken on every change. Restore regroups the open tabs as they were.</p>
+</section>
+
+<footer>
+  <button id="regroup" class="primary">Regroup &amp; merge now</button>
+  <button id="options">All settings…</button>
+</footer>
+<div id="status"></div>
+<script src="popup.js"></script>
+</body>
+</html>

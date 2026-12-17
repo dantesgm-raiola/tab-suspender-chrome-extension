@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Domain Tab Grouper</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 20px; } label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input[type=text], input[type=number], textarea, select { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; }
+  textarea { min-height: 120px; font-family: ui-monospace, monospace; }
+  .hint { color: #666; font-size: 12px; margin-top: 4px; }
+  .row { display: flex; gap: 8px; } .row > * { flex: 1; }
+  button { margin-top: 18px; padding: 8px 16px; font: inherit; cursor: pointer; }
+  #status { margin-left: 10px; color: #2a7; }
+</style>
+</head>
+<body>
+<h1>Domain Tab Grouper</h1>
+
+<label><input type="checkbox" id="enabled"> Group tabs automatically</label>
+
+<label><input type="checkbox" id="mergeWindows"> Merge all windows into one</label>
+<div class="hint">Every tab is moved into one main window, groups included. A tab you drag to another window yourself stays there until you press “Regroup &amp; merge”.</div>
+
+<div class="hint">Off: tabs in any other group are moved into the group of their domain.</div>
+
+<label><input type="checkbox" id="accordion"> Accordion: only the current tab's group stays open</label>
+<label><input type="checkbox" id="linkTabs"> Link tabs stay open; closing a tab returns to the one it was opened from</label>
+<div class="hint">Every other group collapses and every other supergroup folds into a single chip, so the tab bar stays short.</div>
+
+<label for="catchAll">Supergroup for domains without one</label>
+<input type="text" id="catchAll" placeholder="Other (leave empty for none)">
+<div class="hint">Domains you haven't put in a supergroup go here, so they fold away too.</div>
+
+<label for="nesting">Nesting style</label>
+<select id="nesting">
+  <option value="headers">Folder headers: a “▾ Work” header group, children after it, collapse cascades</option>
+  <option value="titles">Path in titles: “Work › Infra › github.com”, no extra tabs</option>
+</select>
+
+<label for="minTabs">Tabs needed to create a domain group</label>
+<input type="number" id="minTabs" min="1" max="20">
+<div class="hint">1 = every domain gets a group immediately. Tabs joining an existing group always move instantly.</div>
+
+<div class="row">
+  <div><label for="ipGroupName">Raw IP group name</label><input type="text" id="ipGroupName"></div>
+  <div><label for="ipGroupColor">Raw IP group color</label><select id="ipGroupColor"></select></div>
+</div>
+<div class="hint">Catches 192.168.1.10:8080, [::1]:3000, localhost:5173, …</div>
+
+<label for="parents">Parent groups</label>
+<textarea id="parents" placeholder="Work [blue]&#10;Work/Infra: gitlab.com, ip&#10;Work/Docs: atlassian.net&#10;Social [pink]: reddit.com, youtube.com"></textarea>
+<div class="hint">One per line: <code>Name [color]: domain, domain, ip</code>. Use <code>/</code> for subgroups, any depth:
+  <code>Work/Infra: gitlab.com</code> puts gitlab.com under Infra under Work. Subgroups inherit the nearest parent's color. A line with no domains
+  (<code>Work [blue]</code>) just sets a color. Use <code>ip</code> for the raw IP group. You can also right-click any page →
+  “Put this domain in parent group”, or use the toolbar menu.</div>
+
+<label for="excluded">Never group these domains</label>
+<input type="text" id="excluded" placeholder="google.com, mail.example.org">
+
+<button id="save">Save &amp; regroup all windows</button><span id="status"></span>
+<script src="options.js"></script>
+</body>
+</html>
